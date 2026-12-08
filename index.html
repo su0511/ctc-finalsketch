@@ -1,82 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4f2eb">
-  <meta name="description" content="Draw your own impossible weather. Shape liquid clouds, falling color, stirred currents, and soft glows with your mouse.">
-  <title>ATMOS — Paint your own weather</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e7ee9c'/%3E%3Cpath d='M12 43L31 13L51 43M22 33H43' stroke='%23282d28' stroke-width='5' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=2-fluid">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6f93ad">
+<title>Atmos</title><meta name="description" content="An interactive watercolor sky. Choose a cloud type and paint it anywhere, steer the wind, and watch the day turn to night.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23577d99'/%3E%3Cpath d='M8 26a7 7 0 0 1 6-12 9 9 0 0 1 17 5 5 5 0 0 1-1 10H12Z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=23-timeline">
 </head>
 <body>
-  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-    <symbol id="i-cloud" viewBox="0 0 40 40"><path d="M6 25c-1-6 5-11 11-9 3-9 15-7 15 2 8 2 6 12-2 12H13c-4 0-7-2-7-5Z"/><path d="M11 24c5-5 9 5 15-1M15 34h13"/></symbol>
-    <symbol id="i-rain" viewBox="0 0 40 40"><path d="m12 8-3 8m13-7-5 13m15-10-5 12M12 24 8 34m14-7-3 7m13-5-2 6"/></symbol>
-    <symbol id="i-wind" viewBox="0 0 40 40"><path d="M4 14c10-9 17 13 26 2s-4-14-7-7M4 22c13-7 20 12 31-1M7 30c8-4 15 10 24 1"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 40 40"><circle cx="20" cy="20" r="11"/><circle cx="23" cy="18" r="11"/><path d="M20 2v3m0 30v3M2 20h3m30 0h3M7 7l2 2m22 22 2 2"/></symbol>
-    <symbol id="i-erase" viewBox="0 0 24 24"><path d="m8 18-5-5 10-10 8 8-9 9H8l-2-2m1-9 8 8m-4 3h10"/></symbol>
-    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a6 6 0 0 1 6 6v2"/></symbol>
-    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 6 5 5-5 5m5-5H10a6 6 0 0 0-6 6v2"/></symbol>
-    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 20 20"><path d="M7 5v10m6-10v10"/></symbol>
-    <symbol id="i-play" viewBox="0 0 20 20"><path d="m7 4 9 6-9 6Z"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></symbol>
-    <symbol id="i-close" viewBox="0 0 20 20"><path d="m5 5 10 10M5 15 15 5"/></symbol>
-  </defs></svg>
+<svg class="symbols" aria-hidden="true"><defs>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 18a5 5 0 1 1 1-10 6 6 0 0 1 11 3 4 4 0 0 1 0 8H6Z"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 5-5 5 5 5m-5-5h10a6 6 0 0 1 6 6v3"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0-6 6v3"/></symbol>
+<symbol id="i-clear" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/></symbol>
+<symbol id="i-erase" viewBox="0 0 24 24"><path d="m14 4 6 6-9 9H6l-3-3Zm-5 5 6 6M6 19h14"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm13 1 5 5m0-5-5 5"/></symbol>
+<symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm12 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+</defs></svg>
 
-  <header class="app-header">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">a<span>°</span></span><div><h1>atmos<span class="brand-dot">.</span></h1><span class="brand-caption">WEATHER AS A MEDIUM</span></div></div>
-    <div class="header-note"><span class="tiny-star">✳</span><span>No forecast. Just feeling.<br><span class="muted">Make the weather your own.</span></span></div>
-    <div class="header-actions"><button class="button new-button" id="new-canvas" aria-label="New canvas" title="New canvas"><svg><use href="#i-plus"/></svg><span>New canvas</span></button><button class="button primary" id="make-picture"><span>Make picture</span><svg><use href="#i-arrow"/></svg></button></div>
-  </header>
+<!-- The sky fills the window; every control floats on top of it. -->
+<main id="sky" aria-label="Sky">
+  <canvas id="weather-canvas" width="1440" height="1000" tabindex="0" aria-label="Interactive sky. Paint the chosen cloud type, change the wind, and drag the sun to change the time of day."></canvas>
+  <div id="cursor" hidden><svg aria-hidden="true"><use href="#i-cloud"/></svg></div>
+  <div id="size-preview" hidden></div>
+</main>
 
-  <main class="workspace">
-    <aside class="controls" aria-label="Painting tools">
-      <div class="panel-intro"><span class="eyebrow">YOUR WEATHER, YOUR RULES</span><h2>Paint the impossible.</h2><p>Hold the mouse. Follow a feeling.</p></div>
-      <section class="control-section tools-section">
-        <div class="section-label"><h3>Medium</h3><span>01 — MEDIUM</span></div>
-        <div class="tool-grid" role="group" aria-label="Choose a weather brush">
-          <button class="tool active" data-tool="cloud" aria-pressed="true" title="Cloud · Shortcut 1"><svg><use href="#i-cloud"/></svg><span>Cloud</span><kbd>1</kbd></button>
-          <button class="tool" data-tool="rain" aria-pressed="false" title="Rain · Shortcut 2"><svg><use href="#i-rain"/></svg><span>Rain</span><kbd>2</kbd></button>
-          <button class="tool" data-tool="wind" aria-pressed="false" title="Wind · Shortcut 3"><svg><use href="#i-wind"/></svg><span>Wind</span><kbd>3</kbd></button>
-          <button class="tool" data-tool="sun" aria-pressed="false" title="Light · Shortcut 4"><svg><use href="#i-sun"/></svg><span>Light</span><kbd>4</kbd></button>
-        </div>
-        <p class="tool-description" id="tool-description">Paint molten color. Move slowly and let the clouds unfold.</p>
-      </section>
+<!-- The sun's path through the day. -->
+<svg id="arc" class="ui" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 96A40 84 0 0 1 90 96" vector-effect="non-scaling-stroke"/></svg>
+<div id="sun" class="ui" role="slider" tabindex="0" aria-label="Sun or moon position" aria-valuemin="0" aria-valuemax="1440" title="Drag along the arc: the sun by day, the moon by night"><output id="clock"></output></div>
 
-      <section class="control-section color-section">
-        <div class="section-label"><h3>Color</h3><span>02 — PALETTE</span></div>
-        <div class="palette" role="group" aria-label="Brush colors"></div>
-        <div class="palette-footer"><button id="shuffle-palette" class="text-button" title="Switch color palette">Change mood <span aria-hidden="true">↗</span></button><label class="custom-color" title="Pick any color"><span>Custom</span><input type="color" id="custom-color" value="#a9e4ff" aria-label="Custom brush color"></label></div>
-      </section>
+<!-- The whole day as a ruler: the sky's colour hour by hour, a tick for every hour,
+     and a needle at the current time. Click or drag anywhere on it. -->
+<div id="timeline" class="ui" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="1440" title="Click or drag to set the time · arrow keys step 10 minutes">
+  <div class="tl-track"><span class="tl-sky"></span><span class="tl-knob"></span></div>
+  <div class="tl-ticks" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+</div>
 
-      <section class="control-section sliders-section">
-        <div class="section-label"><h3>Gesture</h3><span>03 — FEEL</span></div>
-        <div class="range-control"><label for="brush-size">Size <output id="brush-size-value">84</output></label><input id="brush-size" type="range" min="20" max="180" value="84"><div class="range-ends"><span>Fine</span><span>Wide</span></div></div>
-        <div class="range-control"><label for="brush-energy">Flow <output id="brush-energy-value">45%</output></label><input id="brush-energy" type="range" min="0" max="100" value="45"><div class="range-ends"><span>Calm</span><span>Wild</span></div></div>
-        <div class="range-control"><label for="brush-opacity">Intensity <output id="brush-opacity-value">65%</output></label><input id="brush-opacity" type="range" min="10" max="100" value="65"></div>
-      </section>
+<h1 class="ui">atmos<span>.</span></h1>
 
-      <section class="paper-section"><span>Canvas</span><div class="paper-swatches" role="group" aria-label="Canvas colors"><button data-paper="#f5f1e7" class="paper active" style="--paper:#f5f1e7" title="Warm white" aria-label="Warm white" aria-pressed="true"></button><button data-paper="#f0d9cc" class="paper" style="--paper:#f0d9cc" title="Blush" aria-label="Blush" aria-pressed="false"></button><button data-paper="#172a39" class="paper" style="--paper:#172a39" title="Midnight" aria-label="Midnight" aria-pressed="false"></button></div><button class="erase-button" data-tool="erase" aria-pressed="false" title="Eraser · E"><svg><use href="#i-erase"/></svg><span>Eraser</span></button></section>
-      <div class="panel-footnote"><span class="live-dot"></span><span>Every gesture brings a little surprise.</span></div>
-    </aside>
+<div class="actions ui">
+  <button id="undo" title="Undo · Ctrl / Command Z" aria-label="Undo" disabled><svg><use href="#i-undo"/></svg></button>
+  <button id="redo" title="Redo · Ctrl / Command Shift Z" aria-label="Redo" disabled><svg><use href="#i-redo"/></svg></button>
+  <button id="clear" title="Clear the sky" aria-label="Clear the sky"><svg><use href="#i-clear"/></svg></button>
+  <button id="sound" title="Sound" aria-label="Sound" aria-pressed="false"><svg><use href="#i-sound-off"/></svg></button>
+  <button id="export" title="Save image" aria-label="Save image"><svg><use href="#i-save"/></svg></button>
+</div>
 
-    <section class="studio" aria-label="Weather canvas">
-      <div class="studio-top"><div class="artwork-title"><span class="eyebrow">STUDY <span id="study-number">001</span></span><input id="picture-title" value="Untitled atmosphere" maxlength="48" aria-label="Artwork title" spellcheck="false"></div><div class="canvas-actions"><div class="history-actions"><button class="icon-button" id="undo" title="Undo · ⌘/Ctrl Z" aria-label="Undo" disabled><svg><use href="#i-undo"/></svg></button><button class="icon-button" id="redo" title="Redo · ⌘/Ctrl Shift Z" aria-label="Redo" disabled><svg><use href="#i-redo"/></svg></button></div><button class="pause-button" id="pause" aria-label="Pause motion" aria-pressed="false"><span class="live-dot"></span><span id="pause-label">Weather in motion</span><svg id="pause-icon"><use href="#i-pause"/></svg></button></div></div>
-      <div class="canvas-well"><div class="artboard" id="artboard"><canvas id="weather-canvas" width="1440" height="1000" aria-label="Hold and drag your mouse here to paint. Choose Cloud, Rain, Wind, or Light." tabindex="0"></canvas><div class="brush-cursor" id="brush-cursor" hidden><span></span></div><div class="empty-hint" id="empty-hint" hidden><span class="empty-star">✳</span><span>It starts with a gesture.</span><small>Hold and drag to paint your own weather</small></div></div></div>
-      <div class="canvas-caption"><div><span class="caption-mark">↳</span><span id="canvas-hint">Hold and drag to draw · Let your colors collide.</span></div><span class="stroke-count" id="stroke-count">0 strokes</span></div>
-      <div class="inspiration-bar"><span class="inspiration-label">A place to begin<small>Borrow a little weather</small></span><div class="scene-buttons" role="group" aria-label="Example artworks"><button class="scene" data-demo="drift"><span class="scene-thumb drift"></span><span>Daydream<small>Blue, pink &amp; sunshine</small></span></button><button class="scene" data-demo="storm"><span class="scene-thumb storm"></span><span>Solar flare<small>A warmer kind of storm</small></span></button><button class="scene" data-demo="nocturne"><span class="scene-thumb nocturne"></span><span>Night tide<small>After the light fades</small></span></button></div><button class="start-blank text-button" id="start-blank">Start blank <span>↗</span></button></div>
-    </section>
-  </main>
+<button id="pause" class="ui" title="Pause · Space" aria-label="Pause" aria-pressed="false"><svg><use href="#i-pause"/></svg></button>
 
-  <footer class="app-footer"><span>AN EXPERIMENT IN IMPOSSIBLE WEATHER</span><button class="text-button" id="help">How to draw <span>?</span></button><span>DRAW · DRIFT · KEEP</span></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- Wind: click or drag along the track. Centre is calm; further out is stronger. -->
+<div id="vane" class="ui">
+  <div class="vane-track" role="slider" tabindex="0" aria-label="Wind direction and strength" aria-valuemin="-100" aria-valuemax="100" title="Click or drag: left blows clouds left, right blows them right. Double-click for calm.">
+    <span class="vane-fill"></span><span class="vane-mid"></span><span class="vane-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+  </div>
+  <div class="vane-ends" aria-hidden="true"><span>←</span><span>calm</span><span>→</span></div>
+</div>
 
-  <dialog id="picture-dialog"><form method="dialog"><button class="dialog-close icon-button" aria-label="Close picture preview"><svg><use href="#i-close"/></svg></button></form><div class="dialog-heading"><span class="eyebrow">A MOMENT, MADE YOURS</span><h2>Keep this atmosphere.</h2><p id="export-title">Untitled atmosphere</p></div><div class="picture-preview-wrap"><img id="picture-preview" alt="Preview of your weather artwork"></div><div class="export-footer"><span>PNG · <span id="export-resolution">2880 × 2000</span><small>Your artwork, without the interface.</small></span><a id="download-picture" class="button primary" download="atmos.png"><svg><use href="#i-save"/></svg>Save picture</a></div></dialog>
-  <dialog id="help-dialog"><form method="dialog"><button class="dialog-close icon-button" aria-label="Close drawing guide"><svg><use href="#i-close"/></svg></button></form><span class="eyebrow">A SMALL FIELD GUIDE</span><h2>There is no wrong weather.</h2><ol class="help-list"><li><span>01</span><div><strong>Choose a medium. Make it your color.</strong><p>Cloud forms molten color, Rain leaves liquid streaks, Wind stirs the currents, and Light brings a soft glow.</p></div></li><li><span>02</span><div><strong>Hold your mouse and draw.</strong><p>Your speed and direction shape each mark. Try a slow curve, a quick sweep, or layers of different colors.</p></div></li><li><span>03</span><div><strong>Let it drift. Pause whenever you like.</strong><p>Your colors keep moving after your gesture ends. When a moment feels right, choose Make picture to save it.</p></div></li></ol><div class="keyboard-help"><span><kbd>1</kbd>—<kbd>4</kbd> Change medium</span><span><kbd>E</kbd> Eraser</span><span><kbd>Space</kbd> Pause</span><span><kbd>⌘ / Ctrl Z</kbd> Undo</span></div><p class="help-note">Your artwork is saved automatically in this browser. Use Make picture to keep a copy of your own.</p></dialog>
-  <script src="weather-engine.js?v=2-fluid"></script>
-  <script src="app.js?v=2-fluid"></script>
-</body>
-</html>
+<!-- Altitude ruler: shows where each cloud lives. Click one to draw it. -->
+<nav class="ruler ui" aria-label="Choose a cloud type">
+  <span class="tick" style="--u:1">12 km</span><span class="tick" style="--u:.648">6</span><span class="tick" style="--u:.326">2</span><span class="tick" style="--u:0">0</span>
+  <button class="band" data-kind="cirrus" style="--u:.835" aria-pressed="false" title="Draw cirrus"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M2 23Q15 8 38 8M4 27Q21 12 36 14M9 19Q19 3 33 5"/></svg><span><b>Cirrus</b><i>6–12 km</i></span></button>
+  <button class="band" data-kind="altocumulus" style="--u:.503" aria-pressed="false" title="Draw altocumulus"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 11h6m5 0h6m5 0h6M8 19h6m5 0h6m5 0h6M3 27h6m5 0h6m5 0h6"/></svg><span><b>Altocumulus</b><i>2–6 km</i></span></button>
+  <button class="band" data-kind="cumulus" style="--u:.255" aria-pressed="false" title="Draw cumulus"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 22Q0 13 9 13Q9 3 19 8Q27 2 31 13Q41 13 37 22Z"/></svg><span><b>Cumulus</b><i>0.8–2 km</i></span></button>
+  <button class="band" data-kind="stratus" style="--u:.1" aria-pressed="false" title="Draw stratus"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M3 13Q15 8 37 13M1 19Q19 14 39 19M4 24H35"/></svg><span><b>Stratus</b><i>0–0.8 km</i></span></button>
+</nav>
+
+<!-- Brush settings, down the right edge: what the ruler picks is painted at this size and density. -->
+<div class="dock ui">
+  <label class="dial" for="size">Size<input type="range" id="size" min="4" max="90" value="40"></label>
+  <label class="dial" for="strength"><span id="strength-label">Density</span><input type="range" id="strength" min="10" max="100" value="55"></label>
+  <button id="erase" class="tool" title="Eraser · E" aria-label="Eraser" aria-pressed="false"><svg><use href="#i-erase"/></svg></button>
+</div>
+
+<dialog id="picture-dialog"><button class="close" id="close-preview" aria-label="Close preview"><svg><use href="#i-close"/></svg></button>
+  <div class="plate-switch" role="group" aria-label="Image style"><button data-plate="guide" aria-pressed="true">Field guide</button><button data-plate="plain" aria-pressed="false">Plain sky</button></div>
+  <img id="picture-preview" alt="Your sky"><div class="export-bottom"><span id="export-size"></span><a id="download" class="primary" download="atmos.png">Download</a></div></dialog>
+<div id="error" role="alert" hidden></div>
+<script src="weather-engine.js?v=23-timeline"></script><script src="app.js?v=23-timeline"></script>
+</body></html>
