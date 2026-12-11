@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6f93ad">
 <title>Atmos</title><meta name="description" content="An interactive watercolor sky. Choose a cloud type and paint it anywhere, steer the wind, and watch the day turn to night.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23577d99'/%3E%3Cpath d='M8 26a7 7 0 0 1 6-12 9 9 0 0 1 17 5 5 5 0 0 1-1 10H12Z' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=23-timeline">
+<link rel="stylesheet" href="style.css?v=24-comb">
 </head>
 <body>
 <svg class="symbols" aria-hidden="true"><defs>
@@ -16,6 +16,7 @@
 <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/></symbol>
 <symbol id="i-erase" viewBox="0 0 24 24"><path d="m14 4 6 6-9 9H6l-3-3Zm-5 5 6 6M6 19h14"/></symbol>
+<symbol id="i-comb" viewBox="0 0 24 24"><path d="M3 7h18v3H3ZM5 10v8m3-8v8m3-8v8m3-8v8m3-8v8m3-8v8"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
 <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm13 1 5 5m0-5-5 5"/></symbol>
 <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm12 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
@@ -72,6 +73,7 @@
 <div class="dock ui">
   <label class="dial" for="size">Size<input type="range" id="size" min="4" max="90" value="40"></label>
   <label class="dial" for="strength"><span id="strength-label">Density</span><input type="range" id="strength" min="10" max="100" value="55"></label>
+  <button id="comb" class="tool" title="Comb · C: drag over a cloud to turn its grain" aria-label="Comb" aria-pressed="false"><svg><use href="#i-comb"/></svg></button>
   <button id="erase" class="tool" title="Eraser · E" aria-label="Eraser" aria-pressed="false"><svg><use href="#i-erase"/></svg></button>
 </div>
 
@@ -79,5 +81,5 @@
   <div class="plate-switch" role="group" aria-label="Image style"><button data-plate="guide" aria-pressed="true">Field guide</button><button data-plate="plain" aria-pressed="false">Plain sky</button></div>
   <img id="picture-preview" alt="Your sky"><div class="export-bottom"><span id="export-size"></span><a id="download" class="primary" download="atmos.png">Download</a></div></dialog>
 <div id="error" role="alert" hidden></div>
-<script src="weather-engine.js?v=23-timeline"></script><script src="app.js?v=23-timeline"></script>
+<script src="weather-engine.js?v=24-comb"></script><script src="app.js?v=24-comb"></script>
 </body></html>

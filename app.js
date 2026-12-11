@@ -4,7 +4,7 @@
   const canvas = $('#weather-canvas'), cursor = $('#cursor'), sun = $('#sun');
   const KEY = 'atmos-watercolor-sky-v5', SOUND_KEY = 'atmos-sound';
   // Drawing clouds is the only tool; the slider sets how dense a new cloud is.
-  const STRENGTH = {cloud: ['Density', 'Density of new clouds'], erase: ['Density', 'Density of new clouds']};
+  const STRENGTH = {cloud: ['Density', 'Density of new clouds'], erase: ['Density', 'Density of new clouds'], comb: ['Density', 'Density of new clouds']};
   const KINDS = ['cirrus', 'altocumulus', 'cumulus', 'stratus'];
   let brush = {tool: 'cloud', kind: 'cumulus', size: 40, energy: .55, opacity: .85, color: '#8faebb'};
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -68,9 +68,11 @@
   function sync() {
     // The chosen cloud type is lit on the ruler and named beside the cursor.
     const erasing = brush.tool === 'erase';
-    $$('.band').forEach(b => b.setAttribute('aria-pressed', String(!erasing && b.dataset.kind === brush.kind)));
+    $$('.band').forEach(b => b.setAttribute('aria-pressed', String(brush.tool === 'cloud' && b.dataset.kind === brush.kind)));
     $('#erase').setAttribute('aria-pressed', String(erasing));
-    cursor.dataset.kind = erasing ? 'eraser' : brush.kind; cursor.classList.toggle('erase', erasing);
+    $('#comb').setAttribute('aria-pressed', String(brush.tool === 'comb'));
+    cursor.dataset.kind = erasing ? 'eraser' : brush.tool === 'comb' ? 'comb' : brush.kind;
+    cursor.classList.toggle('erase', erasing); cursor.classList.toggle('comb', brush.tool === 'comb');
     cursor.style.setProperty('--d', brush.size * 2 * canvas.clientHeight / 1000 + 'px');
     engine.setBrush(brush); engine.setPaused(paused);
     $('#size').value = brush.size;
@@ -162,6 +164,9 @@
   // The eraser toggles; picking a cloud type goes back to painting.
   function toggleErase() { brush.tool = brush.tool === 'erase' ? 'cloud' : 'erase'; sync(); }
   $('#erase').addEventListener('click', toggleErase);
+  // The comb toggles the same way.
+  function toggleComb() { brush.tool = brush.tool === 'comb' ? 'cloud' : 'comb'; sync(); }
+  $('#comb').addEventListener('click', toggleComb);
   $$('.band').forEach(b => b.addEventListener('click', () => pick(b.dataset.kind)));
   function end() {
     if (pointer === null) return;
@@ -208,6 +213,7 @@
     if (e.code === 'Space') { e.preventDefault(); paused = !paused; sync(); }
     else if (/^[1-4]$/.test(e.key)) pick(KINDS[+e.key - 1]);
     else if (e.key.toLowerCase() === 'e') toggleErase();
+    else if (e.key.toLowerCase() === 'c') toggleComb();
   });
 
   /* ---------- Export: a field-guide plate or the plain sky ---------- */

@@ -175,7 +175,7 @@
 
     /* ---------- Brush and gestures ---------- */
     setBrush(settings = {}) {
-      if (settings.tool === 'cloud' || settings.tool === 'erase') this.brush.tool = settings.tool;
+      if (['cloud', 'erase', 'comb'].includes(settings.tool)) this.brush.tool = settings.tool;
       if (MOTION[settings.kind]) this.brush.kind = settings.kind;
       if (validColor(settings.color)) this.brush.color = settings.color;
       if (Number.isFinite(+settings.size)) this.brush.size = clamp(+settings.size, 3, 90);
@@ -223,8 +223,29 @@
       } else if (a.tool === 'erase') {
         const gap = Math.max(2, a.size * .3); if (d < gap) return; const steps = Math.ceil(d / gap);
         for (let i = 1; i <= steps; i++) this._eraseAt({x: a.last.x + dx * i / steps, y: a.last.y + dy * i / steps});
+      } else if (a.tool === 'comb') {
+        const gap = Math.max(2, a.size * .3); if (d < gap) return; const steps = Math.ceil(d / gap), dir = Math.atan2(dy, dx);
+        for (let i = 1; i <= steps; i++) this._combAt({x: a.last.x + dx * i / steps, y: a.last.y + dy * i / steps}, dir);
       }
       a.last = p; this._rebuild();
+    }
+    // The comb turns the grain of whatever it passes over toward the direction you drag:
+    // cirrus strands, stratus sheets, the rows of altocumulus and the lean of each puff.
+    // Clouds stay where they are; only their dabs turn and draw out a little. A grain
+    // has no front or back, so dragging left or right combs the same way.
+    _combAt(p, dir) {
+      const R = this.brush.size, axial = d => ((d + Math.PI / 2) % Math.PI + Math.PI) % Math.PI - Math.PI / 2;
+      for (const c of this.clouds) {
+        const x = p.x - c.tx, y = p.y - c.ty; let hit = false;
+        for (const q of c.points) {
+          const dist = Math.hypot(q.x - x, q.y - y); if (dist >= R + c.size * .5) continue;
+          const f = .35 * (1 - dist / (R + c.size * .5)), a0 = q.angle || 0, s0 = q.stretch || 1;
+          q.angle = axial(a0 + axial(dir - a0) * f);
+          q.stretch = s0 + (2.2 - s0) * f * .5;
+          hit = true;
+        }
+        if (hit) this._markDirty(c);
+      }
     }
     // The eraser lifts paint like a damp sponge: it leaves a soft hole in each cloud
     // it crosses, kept in the cloud's own coordinates so the hole drifts with it.
@@ -284,7 +305,8 @@
     }
     _puff(ctx, x, y, r, shade, sd, stretch = 1, angle = 0, color = '#8faebb', base = r) {
       const tex = this._puffTexture(base, shade, sd, color), k = r / tex.radius / .75;
-      ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.scale(stretch * k, k / Math.sqrt(stretch));
+      // Stretch along the grain but keep the light from above: rotate, scale, rotate back.
+      ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.scale(stretch * k, k / Math.sqrt(stretch)); ctx.rotate(-angle);
       ctx.drawImage(tex, -tex.width / 2, -tex.height / 2); ctx.restore();
     }
     _paintPuff(ctx, r, shade, rng, color) {
@@ -338,13 +360,14 @@
         if (kind === 'altocumulus') {
           // A wave travels through the rows of cloudlets, like ripples on sand.
           for (let j = 0; j < 6; j++) {
-            const px = x + (j % 3 - 1) * r * .7, py = y + (Math.floor(j / 3) - .5) * r * .62;
+            const ox = (j % 3 - 1) * r * .7, oy = (Math.floor(j / 3) - .5) * r * .62, ca = Math.cos(angle), sa = Math.sin(angle);
+            const px = x + ox * ca - oy * sa, py = y + ox * sa + oy * ca;   // the rows turn with the grain
             const base = r * (.25 + rng() * .1);
             parts.push({a: pa, k: kk, x: px, y: py + Math.sin(px * .012 - t * 1.1) * r * .16, sy: py, r: base * (1 + .14 * Math.sin(t * .8 + j + ph)), base, shade: .12, stretch, angle, sd: rng() * 1e6});
           }
           continue;
         }
-        const g = c.growth || 0, towerSeed = rng() * 1e6;
+        const g = c.growth || 0, towerSeed = rng() * 1e6, first = parts.length;
         parts.push({a: pa, k: kk, x, y: y + r * .18, r: r * 1.04, shade: .5 + g * .3, stretch, angle, sd: rng() * 1e6});
         // Convection: the base stays flat while the upper lobes swell and rise in turn.
         const a = Math.sin(t * .55 + ph), b = Math.sin(t * .4 + ph * 1.9 + 2);
@@ -352,6 +375,14 @@
         parts.push({a: pa, k: kk, x: x + r * .39, y: y - r * (.13 + .04 * b + .12 * g), sy: y - r * .13, r: r * .61 * (1 + .13 * b + .12 * g), base: r * .61, shade: .08, stretch, angle, sd: rng() * 1e6});
         // Heated by the sun, a tower rises out of the top of the cloud.
         if (g > .05) parts.push({a: pa, k: kk, x: x + r * .04, y: y - r * (.45 + .6 * g), sy: y - r * .6, r: r * .66 * g * (1 + .07 * a), base: r * .66, shade: 0, stretch, angle, sd: towerSeed});
+        // A combed cumulus leans its lobes with the grain (the light stays overhead).
+        if (angle) {
+          const ca = Math.cos(angle), sa = Math.sin(angle);
+          for (let i = first; i < parts.length; i++) {
+            const q = parts[i], ox = q.x - x, oy = q.y - y, os = (q.sy ?? q.y) - y;
+            q.x = x + ox * ca - oy * sa; q.y = y + ox * sa + oy * ca; if (q.sy != null) q.sy = y + ox * sa + os * ca;
+          }
+        }
       }
       // Draw lower shadow volumes before the lit lobes.
       parts.sort((a, b) => (b.sy ?? b.y) - (a.sy ?? a.y));
