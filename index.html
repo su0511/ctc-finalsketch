@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6f93ad">
 <title>Atmos</title><meta name="description" content="An interactive watercolor sky. Choose a cloud type and paint it anywhere, steer the wind, and watch the day turn to night.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23577d99'/%3E%3Cpath d='M8 26a7 7 0 0 1 6-12 9 9 0 0 1 17 5 5 5 0 0 1-1 10H12Z' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=24-comb">
+<link rel="stylesheet" href="style.css?v=25-demo">
 </head>
 <body>
 <svg class="symbols" aria-hidden="true"><defs>
@@ -20,6 +20,7 @@
 <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
 <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm13 1 5 5m0-5-5 5"/></symbol>
 <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm12 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+<symbol id="i-images" viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="14" rx="2"/><path d="m4 15 4-4 3 3 3-3 3 3M8 20h12V8"/></symbol>
 </defs></svg>
 
 <!-- The sky fills the window; every control floats on top of it. -->
@@ -47,6 +48,7 @@
   <button id="redo" title="Redo · Ctrl / Command Shift Z" aria-label="Redo" disabled><svg><use href="#i-redo"/></svg></button>
   <button id="clear" title="Clear the sky" aria-label="Clear the sky"><svg><use href="#i-clear"/></svg></button>
   <button id="sound" title="Sound" aria-label="Sound" aria-pressed="false"><svg><use href="#i-sound-off"/></svg></button>
+  <button id="demo" title="View demo images" aria-label="View demo images"><svg><use href="#i-images"/></svg></button>
   <button id="export" title="Save image" aria-label="Save image"><svg><use href="#i-save"/></svg></button>
 </div>
 
@@ -77,9 +79,28 @@
   <button id="erase" class="tool" title="Eraser · E" aria-label="Eraser" aria-pressed="false"><svg><use href="#i-erase"/></svg></button>
 </div>
 
+<dialog id="demo-dialog" class="demo-dialog" aria-labelledby="demo-title">
+  <button class="close" id="close-demo" aria-label="Close demo images"><svg><use href="#i-close"/></svg></button>
+  <div id="demo-gallery">
+    <h2 id="demo-title" class="demo-heading">Image demos</h2>
+    <div class="demo-grid">
+      <button class="demo-card" type="button" data-demo-src="assets/demo/01.webp" data-demo-title="Demo 01"><img src="assets/demo/01.webp" alt="Atmos demo 01" loading="lazy"><span>Demo 01</span></button>
+      <button class="demo-card" type="button" data-demo-src="assets/demo/02.webp" data-demo-title="Demo 02"><img src="assets/demo/02.webp" alt="Atmos demo 02" loading="lazy"><span>Demo 02</span></button>
+      <button class="demo-card" type="button" data-demo-src="assets/demo/03.webp" data-demo-title="Demo 03"><img src="assets/demo/03.webp" alt="Atmos demo 03" loading="lazy"><span>Demo 03</span></button>
+      <button class="demo-card" type="button" data-demo-src="assets/demo/04.webp" data-demo-title="Demo 04"><img src="assets/demo/04.webp" alt="Atmos demo 04" loading="lazy"><span>Demo 04</span></button>
+      <button class="demo-card" type="button" data-demo-src="assets/demo/05.webp" data-demo-title="Demo 05"><img src="assets/demo/05.webp" alt="Atmos demo 05" loading="lazy"><span>Demo 05</span></button>
+    </div>
+  </div>
+  <section id="demo-preview" class="demo-preview" hidden aria-label="Selected demo image">
+    <button id="demo-back" class="demo-back" type="button">← All demos</button>
+    <img id="demo-image" alt="">
+    <p id="demo-image-title"></p>
+  </section>
+</dialog>
+
 <dialog id="picture-dialog"><button class="close" id="close-preview" aria-label="Close preview"><svg><use href="#i-close"/></svg></button>
   <div class="plate-switch" role="group" aria-label="Image style"><button data-plate="guide" aria-pressed="true">Field guide</button><button data-plate="plain" aria-pressed="false">Plain sky</button></div>
   <img id="picture-preview" alt="Your sky"><div class="export-bottom"><span id="export-size"></span><a id="download" class="primary" download="atmos.png">Download</a></div></dialog>
 <div id="error" role="alert" hidden></div>
-<script src="weather-engine.js?v=24-comb"></script><script src="app.js?v=24-comb"></script>
+<script src="weather-engine.js?v=24-comb"></script><script src="app.js?v=25-demo"></script>
 </body></html>

@@ -245,6 +245,32 @@
     if (e.target === e.currentTarget && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) e.currentTarget.close();
   });
 
+  /* ---------- Demo gallery ---------- */
+  const demoDialog = $('#demo-dialog'), demoGallery = $('#demo-gallery'), demoPreview = $('#demo-preview');
+  $('#demo').addEventListener('click', () => {
+    demoGallery.hidden = false; demoPreview.hidden = true; demoDialog.showModal();
+  });
+  $$('.demo-card').forEach(card => card.addEventListener('click', () => {
+    const title = card.dataset.demoTitle;
+    $('#demo-image').src = card.dataset.demoSrc;
+    $('#demo-image').alt = `Atmos ${title.toLowerCase()}`;
+    $('#demo-image-title').textContent = title;
+    demoGallery.hidden = true; demoPreview.hidden = false;
+    $('#demo-back').focus();
+  }));
+  $('#demo-back').addEventListener('click', () => {
+    demoPreview.hidden = true; demoGallery.hidden = false;
+  });
+  $('#close-demo').addEventListener('click', () => demoDialog.close());
+  demoDialog.addEventListener('close', () => {
+    demoPreview.hidden = true; demoGallery.hidden = false;
+    $('#demo-image').removeAttribute('src');
+  });
+  demoDialog.addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    if (e.target === e.currentTarget && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) e.currentTarget.close();
+  });
+
   /* ---------- Start ---------- */
   // Size the sky to the window, then restore the saved sky or open on a demo.
   engine.setAspect(innerWidth / innerHeight);
